@@ -1,0 +1,42 @@
+post_install() {
+    cat <<'EOF'
+
+==================== WebWork Tracker (Arch build) ====================
+
+One-time setup:
+
+  1. Add yourself to the 'input' group (needed for activity tracking):
+         sudo usermod -aG input $USER
+     Then log out and back in.
+
+Screenshots:
+  * X11 (Openbox, etc.) : work out of the box — the app captures natively.
+  * Wayland (Hyprland/Sway/wlroots): handled automatically. Launching WebWork
+    starts a grim-backed screenshot bridge. Make sure 'grim' is installed:
+         sudo pacman -S grim
+
+Notes:
+  * Crash fix (zero-init malloc) and locale fix (C.UTF-8) are baked into the
+    launcher and apply on every desktop.
+  * Active-window/title tracking only works on X11; on Wayland it is blank
+    (Wayland does not expose other windows' titles).
+
+Just launch "WebWork Tracker" from your application menu.
+=====================================================================
+
+EOF
+    udevadm control --reload-rules 2>/dev/null || true
+    udevadm trigger 2>/dev/null || true
+    update-desktop-database -q 2>/dev/null || true
+    gtk-update-icon-cache -q -f usr/share/icons/hicolor 2>/dev/null || true
+}
+
+post_upgrade() {
+    update-desktop-database -q 2>/dev/null || true
+    gtk-update-icon-cache -q -f usr/share/icons/hicolor 2>/dev/null || true
+}
+
+post_remove() {
+    update-desktop-database -q 2>/dev/null || true
+    gtk-update-icon-cache -q -f usr/share/icons/hicolor 2>/dev/null || true
+}

@@ -1,0 +1,16 @@
+# Proprietary upstream installer — download it yourself, do not redistribute
+*.deb
+
+# makepkg build output
+*.pkg.tar.zst
+*.pkg.tar.xz
+src/
+pkg/
+data/
+*.tar.zst
+debian-binary
+control
+md5sums
+postinst
+postrm
+zeromalloc.so
